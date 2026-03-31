@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio – [NAMA KAMU]</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    /* ===========================
+       COLOR SYSTEM
+    =========================== */
+    :root {
+      --primary:    #0A84FF;   /* electric blue */
+      --primary-glow: rgba(10, 132, 255, 0.25);
+      --primary-dim:  rgba(10, 132, 255, 0.08);
+      --secondary:  #00D4FF;   /* cyan accent */
+      --accent:     #FFFFFF;
+      --bg:         #050A14;   /* near-black navy */
+      --bg-card:    #0B1628;
+      --bg-border:  #0F2040;
+      --text:       #E8F0FF;
+      --text-muted: #7A96BE;
+      --mono:       'Space Mono', monospace;
+      --sans:       'Outfit', sans-serif;
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { color: var(--secondary); }
+    img { max-width: 100%; display: block; }
+    ::selection { background: var(--primary); color: #fff; }
+
+    /* ===========================
+       SCROLLBAR
+    =========================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
+
+    /* ===========================
+       NOISE OVERLAY
+    =========================== */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.4;
+    }
+
+    /* ===========================
+       ANIMATED GRID BG
+    =========================== */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(10,132,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(10,132,255,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove {
+      0%   { background-position: 0 0; }
+      100% { background-position: 60px 60px; }
+    }
+
+    /* ===========================
+       GLOW ORBS
+    =========================== */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 500px; height: 500px; top: -150px; left: -150px; background: rgba(10,132,255,0.12); animation: orbFloat 12s ease-in-out infinite; }
+    .orb-2 { width: 400px; height: 400px; bottom: -100px; right: -100px; background: rgba(0,212,255,0.08); animation: orbFloat 15s ease-in-out infinite reverse; }
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -30px); }
+    }
+
+    /* ===========================
+       LAYOUT
+    =========================== */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+    /* ===========================
+       NAV
+    =========================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 0;
+      background: rgba(5, 10, 20, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--bg-border);
+      transition: background 0.3s;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 1.1rem;
+      color: var(--primary);
+      letter-spacing: 0.05em;
+    }
+    .nav-logo span { color: var(--secondary); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.active { color: var(--primary); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+
+    /* ===========================
+       HERO
+    =========================== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 0 4rem;
+      position: relative;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--primary);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.6s ease forwards 0.2s;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--primary);
+    }
+    .hero-name {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.35s;
+    }
+    .hero-name .first { color: var(--accent); }
+    .hero-name .last {
+      display: block;
+      color: var(--primary);
+      -webkit-text-stroke: 1px var(--primary);
+      text-shadow: 0 0 40px var(--primary-glow);
+    }
+    .hero-title {
+      font-family: var(--mono);
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: var(--secondary);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.5s;
+    }
+    .cursor-blink {
+      display: inline-block;
+      width: 2px;
+      height: 1.2em;
+      background: var(--secondary);
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-bio {
+      max-width: 560px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.65s;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 0.8s;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      border-radius: 6px;
+      border: 2px solid var(--primary);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--primary);
+      box-shadow: 0 0 24px var(--primary-glow);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      border-radius: 6px;
+      border: 2px solid var(--bg-border);
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.7s ease forwards 1s;
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem; }
+
+    /* ===========================
+       SECTION COMMONS
+    =========================== */
+    section { padding: 6rem 0; position: relative; z-index: 1; }
+    .section-label {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--primary);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 900;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title span { color: var(--primary); }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 500px;
+      margin-bottom: 3rem;
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    /* ===========================
+       ABOUT
+    =========================== */
+    #about { background: var(--bg-card); border-top: 1px solid var(--bg-border); border-bottom: 1px solid var(--bg-border); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 16px;
+      background: var(--bg);
+      border: 2px solid var(--bg-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+    }
+    .about-img-placeholder svg { opacity: 0.3; }
+    /* If you have a photo, replace the placeholder with: <img src="foto-kamu.jpg" ...> */
+    .about-img-frame {
+      position: absolute;
+      inset: -12px;
+      border: 2px solid var(--primary);
+      border-radius: 20px;
+      opacity: 0.3;
+    }
+    .about-img-dot {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 80px;
+      height: 80px;
+      background: var(--primary);
+      border-radius: 50%;
+      opacity: 0.15;
+      filter: blur(20px);
+    }
+    .about-text p { color: var(--text-muted); margin-bottom: 1rem; }
+    .about-info { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .info-label { font-family: var(--mono); font-size: 0.7rem; color: var(--primary); letter-spacing: 0.1em; text-transform: uppercase; }
+    .info-value { font-size: 0.95rem; color: var(--text); font-weight: 600; }
+
+    /* ===========================
+       SKILLS
+    =========================== */
+   
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--bg-border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s;
+    }
+    .skill-card:hover { border-color: var(--primary); transform: translateY(-4px); box-shadow: 0 12px 40px var(--primary-glow); }
+    .skill-card:hover::before { transform: scaleX(1); }
+    .skill-cat {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--primary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .skill-name { font-size: 1.1rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+    .skill-level { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem; }
+    .skill-bar { height: 4px; background: var(--bg-border); border-radius: 2px; overflow: hidden; }
+    .skill-fill {
+      height: 100%;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transform-origin: left;
+      animation: barGrow 1.2s ease forwards;
+    }
+    @keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* ===========================
+       PROJECTS
+    =========================== */
+    #projects { background: var(--bg-card); border-top: 1px solid var(--bg-border); border-bottom: 1px solid var(--bg-border); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+    .project-card {
+      background: var(--bg);
+      border: 1px solid var(--bg-border);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .project-card:hover { border-color: var(--primary); transform: translateY(-6px); box-shadow: 0 20px 60px var(--primary-glow); }
+    .project-thumb {
+      height: 200px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      border-bottom: 1px solid var(--bg-border);
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb-inner {
+      text-align: center;
+      z-index: 1;
+    }
+    .project-thumb svg { opacity: 0.2; margin: 0 auto 0.5rem; }
+    /* Replace .project-thumb with <img src="screenshot.jpg"> if you have one */
+    .project-thumb-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, var(--primary-dim) 0%, transparent 70%);
+    }
+    .project-body { padding: 1.5rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+      background: var(--primary-dim);
+      color: var(--primary);
+      border: 1px solid rgba(10,132,255,0.3);
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+    .project-title { font-size: 1.2rem; font-weight: 700; color: var(--accent); margin-bottom: 0.5rem; }
+    .project-desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6; }
+    .project-links { display: flex; gap: 1rem; }
+    .project-link {
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: var(--mono);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: color 0.2s;
+    }
+    .project-link:hover { color: var(--secondary); }
+
+    /* ===========================
+       EXPERIENCE / TIMELINE
+    =========================== */
+   
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary), transparent);
+    }
+    .timeline-item { position: relative; margin-bottom: 3rem; }
+    .timeline-dot {
+      position: absolute;
+      left: -2.4rem;
+      top: 0.3rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 16px var(--primary-glow);
+    }
+    .timeline-period {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--primary);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.25rem;
+    }
+    .timeline-role { font-size: 1.2rem; font-weight: 700; color: var(--accent); }
+    .timeline-company { font-size: 0.95rem; color: var(--secondary); margin-bottom: 0.75rem; }
+    .timeline-desc { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ===========================
+       CONTACT
+    =========================== */
+    #contact { background: var(--bg-card); border-top: 1px solid var(--bg-border); text-align: center; }
+    .contact-wrap { max-width: 600px; margin: 0 auto; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.5rem;
+      border: 2px solid var(--bg-border);
+      border-radius: 8px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
+    .contact-btn:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 20px var(--primary-glow); }
+    .contact-email {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      color: var(--primary);
+      font-weight: 700;
+      word-break: break-all;
+      display: block;
+      margin: 1.5rem 0;
+    }
+    .contact-email:hover { color: var(--secondary); }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      padding: 2rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--bg-border);
+      position: relative;
+      z-index: 1;
+    }
+    footer span { color: var(--primary); }
+
+    /* ===========================
+       SCROLL REVEAL
+    =========================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ===========================
+       ANIMATIONS
+    =========================== */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--bg-card); padding: 1.5rem 2rem; gap: 1.5rem; border-bottom: 1px solid var(--bg-border); }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-wrap { max-width: 280px; margin: 0 auto; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BG EFFECTS -->
+  <div class="grid-bg"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- ========= NAV ========= -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <!-- GANTI: nama domain / inisial kamu -->
+        &lt;<span>aritycode</span>/&gt;
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========= HERO ========= -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">👋 Halo, saya</div>
+
+        <h1 class="hero-name">
+          <!-- GANTI: Nama Depan dan Nama Belakang -->
+          <span class="first">Nama</span>
+          <span class="last">Kamu</span>
+        </h1>
+
+        <div class="hero-title">
+          <!-- GANTI: Profesi / Role kamu -->
+          <span id="typed-text">Full Stack Developer</span><span class="cursor-blink"></span>
+        </div>
+
+        <p class="hero-bio">
+          <!-- GANTI: Bio singkat (1-2 kalimat tentang dirimu) -->
+          Passionate developer yang suka membangun produk digital dari nol. Fokus pada user experience, clean code, dan solusi yang berdampak nyata.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
+            Lihat Projects
+          </a>
+          <a href="#contact" class="btn-outline">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Hubungi Saya
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <!-- GANTI: angka statistik kamu -->
+          <div>
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Projects Selesai</div>
+          </div>
+          <div>
+            <div class="stat-num">2+</div>
+            <div class="stat-label">Tahun Pengalaman</div>
+          </div>
+          <div>
+            <div class="stat-num">5+</div>
+            <div class="stat-label">Client Puas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= ABOUT ========= -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- FOTO PROFIL -->
+        <!-- Cara 1: pakai placeholder (default) -->
+        <div class="about-img-wrap reveal">
+          <div class="about-img-frame"></div>
+          <div class="about-img-placeholder">
+            <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <!-- GANTI: upload foto.jpg ke folder yang sama, lalu hapus div ini dan pakai: -->
+            <!-- <img src="foto.jpg" alt="Foto Profil" style="border-radius:14px;width:100%;"> -->
+            foto kamu di sini
+          </div>
+          <div class="about-img-dot"></div>
+        </div>
+
+        <div class="about-text reveal">
+          <div class="section-label">About Me</div>
+          <div class="divider"></div>
+          <h2 class="section-title">Siapa <span>Saya?</span></h2>
+
+          <!-- GANTI: tulis paragraf tentang dirimu -->
+          <p>Lorem ipsum ganti dengan cerita singkat tentang dirimu — siapa kamu, passion-mu, dan apa yang bikin kamu berbeda dari developer lain.</p>
+          <p>Cerita latar belakang, perjalanan belajar coding, atau hal-hal yang kamu perjuangkan dan sukai dalam dunia tech.</p>
+
+          <div class="about-info">
+            <!-- GANTI: isi info personal -->
+            <div class="info-item">
+              <div class="info-label">Nama</div>
+              <div class="info-value">Nama Lengkap</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Lokasi</div>
+              <div class="info-value">Jakarta, Indonesia</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Status</div>
+              <div class="info-value">Open to Work ✅</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Bahasa</div>
+              <div class="info-value">Indonesia, English</div>
+            </div>
+          </div>
+
+          <div style="margin-top:2rem;">
+            <!-- GANTI: link CV/resume kamu -->
+            <a href="cv-kamu.pdf" class="btn-primary" download>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= SKILLS ========= -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-label reveal">Tech Stack</div>
+      <div class="divider reveal"></div>
+      <h2 class="section-title reveal">Skill & <span>Teknologi</span></h2>
+      <p class="section-sub reveal">Tools dan teknologi yang saya gunakan sehari-hari.</p>
+
+      <div class="skills-grid">
+        <!-- ====== GANTI / TAMBAH: skill card sesuai kemampuanmu ====== -->
+
+        <div class="skill-card reveal">
+          <div class="skill-cat">Frontend</div>
+          <div class="skill-name">React.js</div>
+          <div class="skill-level">Advanced</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-cat">Frontend</div>
+          <div class="skill-name">Vue.js</div>
+          <div class="skill-level">Intermediate</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-cat">Backend</div>
+          <div class="skill-name">Node.js</div>
+          <div class="skill-level">Advanced</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-cat">Backend</div>
+          <div class="skill-name">Laravel</div>
+          <div class="skill-level">Intermediate</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-cat">Database</div>
+          <div class="skill-name">PostgreSQL</div>
+          <div class="skill-level">Intermediate</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-cat">DevOps</div>
+          <div class="skill-name">Docker</div>
+          <div class="skill-level">Beginner</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:45%"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-cat">Styling</div>
+          <div class="skill-name">Tailwind CSS</div>
+          <div class="skill-level">Advanced</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-cat">Tools</div>
+          <div class="skill-name">Git & GitHub</div>
+          <div class="skill-level">Advanced</div>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= PROJECTS ========= -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-label reveal">Portfolio</div>
+      <div class="divider reveal"></div>
+      <h2 class="section-title reveal">Project <span>Pilihan</span></h2>
+      <p class="section-sub reveal">Beberapa project yang sudah saya kerjakan.</p>
+
+      <div class="projects-grid">
+
+        <!-- ====== GANTI: isi data project kamu ====== -->
+
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-thumb-bg"></div>
+            <div class="project-thumb-inner">
+              <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+              </svg>
+              <!-- Ganti dengan: <img src="ss-project-1.jpg" style="width:100%;height:100%;object-fit:cover"> -->
+              screenshot project
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <!-- GANTI: tag teknologi yang dipakai -->
+              <span class="tag">React</span>
+              <span class="tag">Node.js</span>
+              <span class="tag">MongoDB</span>
+            </div>
+            <div class="project-title">Nama Project 1</div>
+            <p class="project-desc">
+              <!-- GANTI: deskripsi singkat project -->
+              Deskripsi project kamu — apa yang dibuat, masalah apa yang diselesaikan, dan apa hasilnya.
+            </p>
+            <div class="project-links">
+              <!-- GANTI: link demo dan repo -->
+              <a href="https://demo-project1.com" target="_blank" class="project-link">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Live Demo
+              </a>
+              <a href="https://github.com/username/repo" target="_blank" class="project-link">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85.004 1.71.115 2.51.337 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.16.58.67.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-thumb-bg"></div>
+            <div class="project-thumb-inner">
+              <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              screenshot project
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Laravel</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Tailwind</span>
+            </div>
+            <div class="project-title">Nama Project 2</div>
+            <p class="project-desc">
+              Deskripsi project kamu — apa yang dibuat, masalah apa yang diselesaikan, dan apa hasilnya.
+            </p>
+            <div class="project-links">
+              <a href="#" class="project-link">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Live Demo
+              </a>
+              <a href="#" class="project-link">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85.004 1.71.115 2.51.337 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.16.58.67.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card reveal">
+          <div class="project-thumb">
+            <div class="project-thumb-bg"></div>
+            <div class="project-thumb-inner">
+              <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+              </svg>
+              screenshot project
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag">Next.js</span>
+              <span class="tag">Prisma</span>
+              <span class="tag">TypeScript</span>
+            </div>
+            <div class="project-title">Nama Project 3</div>
+            <p class="project-desc">
+              Deskripsi project kamu — apa yang dibuat, masalah apa yang diselesaikan, dan apa hasilnya.
+            </p>
+            <div class="project-links">
+              <a href="#" class="project-link">
+                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                Live Demo
+              </a>
+              <a href="#" class="project-link">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85.004 1.71.115 2.51.337 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.16.58.67.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= EXPERIENCE ========= -->
+  <section id="experience">
+    <div class="container">
+      <div class="section-label reveal">Resume</div>
+      <div class="divider reveal"></div>
+      <h2 class="section-title reveal">Pengalaman & <span>Pendidikan</span></h2>
+      <p class="section-sub reveal">Perjalanan karier dan pendidikan yang sudah saya tempuh.</p>
+
+      <div class="timeline">
+
+        <!-- ====== GANTI: isi data pengalaman kamu ====== -->
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Jan 2024 – Sekarang</div>
+          <div class="timeline-role">Junior Full Stack Developer</div>
+          <div class="timeline-company">PT. Nama Perusahaan</div>
+          <p class="timeline-desc">
+            Deskripsi pekerjaan kamu: apa yang dikerjakan, teknologi yang digunakan, dan pencapaian yang diraih selama bekerja di sini.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">Jul 2023 – Dec 2023</div>
+          <div class="timeline-role">Frontend Developer Intern</div>
+          <div class="timeline-company">PT. Nama Perusahaan Magang</div>
+          <p class="timeline-desc">
+            Deskripsi magang kamu: apa yang dikerjakan, project apa yang diikuti, dan skill apa yang didapat.
+          </p>
+        </div>
+
+        <div class="timeline-item reveal">
+          <div class="timeline-dot"></div>
+          <div class="timeline-period">2019 – 2023</div>
+          <div class="timeline-role">S1 Teknik Informatika</div>
+          <div class="timeline-company">Universitas Kamu, Kota</div>
+          <p class="timeline-desc">
+            IPK: 3.xx/4.00 – Fokus bidang: Software Engineering / Data Science / dst. Skripsi: judul skripsi singkat jika relevan.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= CONTACT ========= -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="section-label reveal" style="text-align:center">Get In Touch</div>
+        <div class="divider reveal" style="margin:0 auto 1rem"></div>
+        <h2 class="section-title reveal">Mari <span>Terhubung!</span></h2>
+        <p class="section-sub reveal" style="margin:0 auto 0.5rem">
+          Terbuka untuk kolaborasi, freelance, atau sekadar ngobrol tentang tech. Feel free to reach out!
+        </p>
+
+        <!-- GANTI: email kamu -->
+        <a href="mailto:email@kamu.com" class="contact-email reveal">email@kamu.com</a>
+
+        <div class="contact-links reveal">
+          <!-- GANTI: link sosmed / profil kamu -->
+          <a href="https://github.com/username" target="_blank" class="contact-btn">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.49.5.09.66-.22.66-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8c.85.004 1.71.115 2.51.337 1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.16.58.67.48A10.01 10.01 0 0 0 22 12c0-5.52-4.48-10-10-10z"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/username" target="_blank" class="contact-btn">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://instagram.com/username" target="_blank" class="contact-btn">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Instagram
+          </a>
+          <a href="https://wa.me/628xxxxxxxxxx" target="_blank" class="contact-btn">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FOOTER ========= -->
+  <footer>
+    <!-- GANTI: nama kamu -->
+    <p>Dibuat dengan ❤️ oleh <span>Nama Kamu</span> &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; <span>www.portofolio.aritycode.com</span></p>
+  </footer>
+
+  <!-- ========= SCRIPTS ========= -->
+  <script>
+    // --- HAMBURGER MENU ---
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    // --- ACTIVE NAV ON SCROLL ---
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(s => {
+        if (window.scrollY >= s.offsetTop - 120) current = s.id;
+      });
+      navLinks.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    });
+
+    // --- SCROLL REVEAL ---
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 60);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => observer.observe(el));
+
+    // --- TYPED TEXT EFFECT ---
+    const roles = [
+      'Full Stack Developer',
+      'Frontend Engineer',
+      'Backend Developer',
+      'UI/UX Enthusiast',
+    ];
+    // GANTI: list role/profesi kamu ↑
+    let ri = 0, ci = 0, deleting = false;
+    const typedEl = document.getElementById('typed-text');
+    function type() {
+      const current = roles[ri];
+      if (!deleting) {
+        typedEl.textContent = current.slice(0, ++ci);
+        if (ci === current.length) { deleting = true; setTimeout(type, 2000); return; }
+      } else {
+        typedEl.textContent = current.slice(0, --ci);
+        if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+      }
+      setTimeout(type, deleting ? 60 : 100);
+    }
+    type();
+  </script>
+</body>
+</html>
